@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học HTML — KENZO CODE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<>
+  <header class="navbar">
+    <a href="index.html" class="logo">🚀 KENZO <span>CODE</span></a>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="python.html">Python</a>
+      <a href="html.html">HTML</a>
+      <a href="css.html">CSS</a>
+      <a href="javascript.html">JavaScript</a>
+      <a href="java.html">Java</a>
+      <a href="analyzer.html" class="btn-highlight">🔍 Phân tích URL</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>📄 Học HTML từ con số 0</h1>
+
+    <section class="lesson">
+      <h2>Bài 1: HTML là gì?</h2>
+      <p>HTML là <strong>ngôn ngữ đánh dấu</strong> dùng để tạo bộ khung cho website. Không phải ngôn ngữ lập trình — chỉ gồm các "thẻ" để trình duyệt biết chỗ nào là tiêu đề, đoạn văn, hình ảnh...</p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 2: Cấu trúc cơ bản</h2>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="vi"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Tiêu đề trang&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Xin chào!&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <ul>
+        <li><code>&lt;!DOCTYPE html&gt;</code> — Khai báo HTML5</li>
+        <li><code>&lt;html&gt;</code> — Thẻ gốc bao toàn bộ trang</li>
+        <li><code>&lt;head&gt;</code> — Thông tin ẩn (tiêu đề, ngôn ngữ)</li>
+        <li><code>&lt;body&gt;</code> — Nội dung người dùng thấy</li>
+      </ul>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 3: Thẻ tiêu đề h1–h6</h2>
+      <pre><code>&lt;h1&gt;Tiêu đề lớn nhất&lt;/h1&gt;
+&lt;h2&gt;Tiêu đề cấp 2&lt;/h2&gt;
+&lt;h3&gt;Tiêu đề cấp 3&lt;/h3&gt;</code></pre>
+      <p>💡 Mỗi trang chỉ nên có <strong>1 thẻ h1</strong>.</p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 4: Đoạn văn &lt;p&gt;</h2>
+      <pre><code>&lt;p&gt;Đoạn văn thứ nhất.&lt;/p&gt;
+&lt;p&gt;Đoạn văn thứ hai.&lt;/p&gt;</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 5: Liên kết &lt;a&gt;</h2>
+      <pre><code>&lt;a href="https://google.com"&gt;Đi tới Google&lt;/a&gt;
+&lt;a href="python.html"&gt;Học Python&lt;/a&gt;
+&lt;a href="https://google.com" target="_blank"&gt;Mở tab mới&lt;/a&gt;</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 6: Hình ảnh &lt;img&gt;</h2>
+      <pre><code>&lt;img src="anh.jpg" alt="Mô tả ảnh"&gt;
+&lt;img src="anh.jpg" alt="Ảnh" width="300"&gt;</code></pre>
+      <p>⚠️ Thẻ <code>&lt;img&gt;</code> không có thẻ đóng.</p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 7: Danh sách</h2>
+      <pre><code>&lt;!-- Có dấu chấm --&gt;
+&lt;ul&gt;
+  &lt;li&gt;Mục 1&lt;/li&gt;
+  &lt;li&gt;Mục 2&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Có số --&gt;
+&lt;ol&gt;
+  &lt;li&gt;Bước 1&lt;/li&gt;
+  &lt;li&gt;Bước 2&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 8: &lt;div&gt; và &lt;span&gt;</h2>
+      <pre><code>&lt;div&gt;
+  &lt;h2&gt;Nhóm nội dung&lt;/h2&gt;
+  &lt;p&gt;Nằm trong khối.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;p&gt;Tôi tên &lt;span style="color:red"&gt;Kenzo&lt;/span&gt;.&lt;/p&gt;</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 9: Form nhập liệu</h2>
+      <pre><code>&lt;form&gt;
+  &lt;label&gt;Tên:&lt;/label&gt;
+  &lt;input type="text" placeholder="Nhập tên..."&gt;
+
+  &lt;label&gt;Email:&lt;/label&gt;
+  &lt;input type="email"&gt;
+
+  &lt;button type="submit"&gt;Gửi&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 10: Chú thích</h2>
+      <pre><code>&lt;!-- Đây là chú thích, không hiện ra --&gt;
+&lt;p&gt;Đoạn văn này hiện bình thường.&lt;/p&gt;</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 11: Bảng &lt;table&gt;</h2>
+      <pre><code>&lt;table border="1"&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Tên&lt;/th&gt;
+    &lt;th&gt;Tuổi&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Kenzo&lt;/td&gt;
+    &lt;td&gt;20&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+      <p><code>tr</code> = hàng, <code>th</code> = ô tiêu đề, <code>td</code> = ô dữ liệu.</p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 12: Ví dụ hoàn chỉnh</h2>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="vi"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Giới thiệu&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Xin chào, tôi là Kenzo!&lt;/h1&gt;
+  &lt;img src="avatar.jpg" alt="Ảnh đại diện" width="200"&gt;
+
+  &lt;h2&gt;Sở thích&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Lập trình&lt;/li&gt;
+    &lt;li&gt;Đọc sách&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;p&gt;Liên hệ: &lt;a href="mailto:kenzo@example.com"&gt;Email&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </section>
+  </main>
+
+  <footer>© 2025 KENZO CODE</footer>
+<script src="support.js"></script>
+</body>
+</html>

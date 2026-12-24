@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học Python — KENZO CODE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">🚀 KENZO <span>CODE</span></a>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="python.html">Python</a>
+      <a href="html.html">HTML</a>
+      <a href="css.html">CSS</a>
+      <a href="javascript.html">JavaScript</a>
+      <a href="java.html">Java</a>
+      <a href="analyzer.html" class="btn-highlight">🔍 Phân tích URL</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>🐍 Học Python từ con số 0</h1>
+
+    <section class="lesson">
+      <h2>Bài 1: Python là gì?</h2>
+      <p>Python là ngôn ngữ lập trình <strong>dễ học nhất</strong> cho người mới. Cú pháp gọn gàng, giống tiếng Anh tự nhiên. Dùng để làm web, phân tích dữ liệu, AI, tự động hóa...</p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 2: Hello World</h2>
+      <p>Chương trình đầu tiên — in ra màn hình:</p>
+      <pre><code>print("Hello, World!")</code></pre>
+      <p>👉 Kết quả: <code>Hello, World!</code></p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 3: Biến (Variables)</h2>
+      <p>Biến là "chiếc hộp" để chứa dữ liệu. Không cần khai báo kiểu:</p>
+      <pre><code>name = "Kenzo"
+age = 20
+diem = 8.5
+dangHoc = True
+
+print(name, age)</code></pre>
+      <p>👉 Kết quả: <code>Kenzo 20</code></p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 4: Các kiểu dữ liệu cơ bản</h2>
+      <ul>
+        <li><code>str</code> — chuỗi chữ: <code>"Xin chào"</code></li>
+        <li><code>int</code> — số nguyên: <code>20</code></li>
+        <li><code>float</code> — số thực: <code>8.5</code></li>
+        <li><code>bool</code> — đúng/sai: <code>True</code>, <code>False</code></li>
+        <li><code>list</code> — danh sách: <code>[1, 2, 3]</code></li>
+      </ul>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 5: Câu lệnh điều kiện (if)</h2>
+      <p>Rẽ nhánh theo điều kiện đúng/sai:</p>
+      <pre><code>diem = 8
+
+if diem >= 9:
+    print("Xuất sắc")
+elif diem >= 5:
+    print("Đậu")
+else:
+    print("Trượt")</code></pre>
+      <p>👉 Kết quả: <code>Đậu</code></p>
+      <p>⚠️ <strong>Quan trọng:</strong> Python dùng <strong>dấu cách (4 space)</strong> để thụt lề, KHÔNG dùng dấu ngoặc nhọn như Java/JS.</p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 6: Vòng lặp for</h2>
+      <pre><code>for i in range(5):
+    print("Lần", i)</code></pre>
+      <p>👉 In ra: Lần 0, Lần 1, Lần 2, Lần 3, Lần 4</p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 7: Vòng lặp while</h2>
+      <pre><code>dem = 0
+while dem &lt; 3:
+    print("Đếm:", dem)
+    dem = dem + 1</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 8: Hàm (def)</h2>
+      <p>Hàm giúp tái sử dụng code:</p>
+      <pre><code>def chao(ten):
+    print("Xin chào,", ten)
+
+chao("Kenzo")
+chao("Bạn")</code></pre>
+      <p>👉 Kết quả: Xin chào, Kenzo / Xin chào, Bạn</p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 9: Danh sách (list)</h2>
+      <pre><code>trai_cay = ["táo", "cam", "chuối"]
+
+print(trai_cay[0])       # táo
+print(len(trai_cay))     # 3
+
+trai_cay.append("xoài")  # thêm vào cuối
+print(trai_cay)</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 10: Nhập dữ liệu từ người dùng</h2>
+      <pre><code>ten = input("Bạn tên gì? ")
+print("Xin chào", ten)</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 11: Ví dụ hoàn chỉnh — Máy tính đơn giản</h2>
+      <pre><code>def cong(a, b):
+    return a + b
+
+def tru(a, b):
+    return a - b
+
+def nhan(a, b):
+    return a * b
+
+print(cong(5, 3))   # 8
+print(tru(5, 3))    # 2
+print(nhan(5, 3))   # 15</code></pre>
+    </section>
+  </main>
+
+  <footer>© 2025 KENZO CODE</footer>
+<script src="support.js"></script>
+</body>
+</html>

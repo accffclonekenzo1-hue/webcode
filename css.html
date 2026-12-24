@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học CSS — KENZO CODE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<>
+  <header class="navbar">
+    <a href="index.html" class="logo">🚀 KENZO <span>CODE</span></a>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="python.html">Python</a>
+      <a href="html.html">HTML</a>
+      <a href="css.html">CSS</a>
+      <a href="javascript.html">JavaScript</a>
+      <a href="java.html">Java</a>
+      <a href="analyzer.html" class="btn-highlight">🔍 Phân tích URL</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>🎨 Học CSS từ con số 0</h1>
+
+    <section class="lesson">
+      <h2>Bài 1: CSS là gì?</h2>
+      <p>CSS (Cascading Style Sheets) dùng để <strong>trang trí</strong> HTML — màu sắc, cỡ chữ, khoảng cách, bố cục...</p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 2: 3 cách nhúng CSS</h2>
+      <pre><code>&lt;!-- Cách 1: file riêng (khuyên dùng) --&gt;
+&lt;link rel="stylesheet" href="style.css"&gt;
+
+&lt;!-- Cách 2: viết trong &lt;style&gt; --&gt;
+&lt;style&gt;
+  p { color: blue; }
+&lt;/style&gt;
+
+&lt;!-- Cách 3: inline (viết thẳng trong thẻ) --&gt;
+&lt;p style="color: red"&gt;Chữ đỏ&lt;/p&gt;</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 3: Bộ chọn (Selector)</h2>
+      <pre><code>/* Chọn theo thẻ */
+p { color: blue; }
+
+/* Chọn theo class (dấu chấm) */
+.tieu-de { color: red; }
+
+/* Chọn theo id (dấu thăng) */
+#header { background: black; }
+
+/* Chọn nhiều thẻ cùng lúc */
+h1, h2, h3 { font-family: Arial; }</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 4: Màu sắc</h2>
+      <pre><code>.hop {
+  color: red;              /* tên màu */
+  background: #1e293b;     /* mã hex */
+  border-color: rgb(56, 189, 248);  /* rgb */
+}</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 5: Chữ (font)</h2>
+      <pre><code>body {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.6;
+}</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 6: Box Model — mô hình hộp</h2>
+      <p>Mọi phần tử đều có 4 lớp từ trong ra ngoài: <strong>content → padding → border → margin</strong>.</p>
+      <pre><code>.hop {
+  width: 200px;
+  padding: 10px;          /* khoảng cách trong */
+  border: 1px solid black; /* viền */
+  margin: 20px;           /* khoảng cách ngoài */
+}</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 7: Flexbox — căn chỉnh dễ dàng</h2>
+      <pre><code>.container {
+  display: flex;
+  justify-content: center;   /* căn ngang */
+  align-items: center;       /* căn dọc */
+  gap: 10px;                 /* khoảng cách giữa các item */
+}</code></pre>
+      <p><strong>justify-content</strong> nhận các giá trị: <code>flex-start</code>, <code>center</code>, <code>flex-end</code>, <code>space-between</code>, <code>space-around</code>.</p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 8: Grid — chia cột</h2>
+      <pre><code>.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 cột đều */
+  gap: 20px;
+}</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 9: Hover — hiệu ứng khi rê chuột</h2>
+      <pre><code>.nut {
+  background: blue;
+  color: white;
+  padding: 10px 20px;
+}
+
+.nut:hover {
+  background: darkblue;
+  cursor: pointer;
+}</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 10: Bo góc & bóng đổ</h2>
+      <pre><code>.card {
+  border-radius: 12px;                    /* bo góc */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3); /* bóng đổ */
+}</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 11: Responsive — thích ứng màn hình</h2>
+      <p>Dùng <code>@media</code> để áp dụng CSS riêng cho điện thoại:</p>
+      <pre><code>@media (max-width: 640px) {
+  .navbar {
+    flex-direction: column;
+  }
+  h1 {
+    font-size: 1.5rem;
+  }
+}</code></pre>
+      <p>👉 Màn hình nhỏ hơn 640px (điện thoại) sẽ áp dụng các rule này.</p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 12: Ví dụ hoàn chỉnh — Nút đẹp</h2>
+      <pre><code>&lt;button class="nut"&gt;Bấm tôi&lt;/button&gt;
+
+&lt;style&gt;
+.nut {
+  background: linear-gradient(135deg, #38bdf8, #7c3aed);
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.nut:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+&lt;/style&gt;</code></pre>
+    </section>
+  </main>
+
+  <footer>© 2025 KENZO CODE</footer>
+<script src="support.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+< lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phân tích Website — KENZO CODE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<>
+  <header class="navbar">
+    <a href="index.html" class="logo">🚀 KENZO <span>CODE</span></a>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="python.html">Python</a>
+      <a href="html.html">HTML</a>
+      <a href="css.html">CSS</a>
+      <a href="javascript.html">JavaScript</a>
+      <a href="java.html">Java</a>
+      <a href="analyzer.html" class="btn-highlight">🔍 Phân tích URL</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="analyzer">
+      <h1>🔍 Phân tích Website</h1>
+      <p>Nhập đường link — KENZO CODE sẽ cho biết website đó xây dựng bằng công nghệ gì.</p>
+
+      <form id="analyzeForm" class="analyze-form">
+        <input type="text" id="urlInput" placeholder="https://example.com" required>
+        <button type="submit">Phân tích</button>
+      </form>
+
+      <div id="result" class="result-box"></div>
+    </section>
+  </main>
+
+  <footer>© 2025 KENZO CODE</footer>
+
+<script>
+// Bảng "dấu hiệu" nhận diện công nghệ
+const SIGNATURES = {
+  "wp-content|wp-includes":         ["WordPress", "CMS"],
+  "__next_data__|/_next/":           ["Next.js", "Framework"],
+  "__nuxt|/_nuxt/":                  ["Nuxt.js", "Framework"],
+  "data-reactroot|react.production": ["React", "Frontend Library"],
+  "data-v-[a-f0-9]+|__vue__":        ["Vue.js", "Frontend Framework"],
+  "ng-version|ng-app":               ["Angular", "Frontend Framework"],
+  "csrfmiddlewaretoken":             ["Django", "Backend Framework"],
+  "shopify":                         ["Shopify", "E-commerce"],
+  "wix\\.com":                       ["Wix", "Website Builder"],
+  "squarespace":                     ["Squarespace", "Website Builder"],
+  "bootstrap":                       ["Bootstrap", "CSS Framework"],
+  "tailwind":                        ["Tailwind CSS", "CSS Framework"],
+  "jquery":                          ["jQuery", "JS Library"],
+  "laravel_session":                 ["Laravel", "PHP Framework"]
+};
+
+async function analyze(url) {
+  if (!/^https?:\/\//i.test(url)) url = "https://" + url;
+
+  const result = { url, technologies: [], notes: [] };
+
+  // Gọi CORS proxy miễn phí để lấy HTML (trình duyệt chặn fetch trực tiếp)
+  const proxy = "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
+
+  let html = "";
+  try {
+    const res = await fetch(proxy);
+    if (!res.ok) throw new Error("Proxy trả về mã " + res.status);
+    html = await res.text();
+  } catch (e) {
+    result.notes.push("Không tải được nội dung: " + e.message);
+    return result;
+  }
+
+  const lower = html.toLowerCase();
+
+  // Quét từng dấu hiệu
+  for (const pattern in SIGNATURES) {
+    const re = new RegExp(pattern);
+    if (re.test(lower)) {
+      const [name, cat] = SIGNATURES[pattern];
+      if (!result.technologies.find(t => t[0] === name)) {
+        result.technologies.push([name, cat]);
+      }
+    }
+  }
+
+  // Meta generator
+  const m = html.match(/<meta[^>]+name=["']generator["'][^>]+content=["']([^"']+)/i);
+  if (m) result.technologies.push([m[1], "Generator"]);
+
+  // Dấu hiệu backend qua đuôi file
+  if (/\.php(\?|"|')/.test(lower))   result.technologies.push(["PHP", "Backend (dấu hiệu)"]);
+  if (/\.aspx(\?|"|')/.test(lower))  result.technologies.push(["ASP.NET", "Backend (dấu hiệu)"]);
+  if (/\.jsp(\?|"|')/.test(lower))   result.technologies.push(["JSP / Java", "Backend (dấu hiệu)"]);
+
+  if (!result.technologies.length) {
+    result.notes.push("Không phát hiện framework rõ ràng — có thể là HTML/CSS/JS thuần.");
+  }
+
+  return result;
+}
+
+document.getElementById("analyzeForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const url = document.getElementById("urlInput").value.trim();
+  const box = document.getElementById("result");
+
+  box.innerHTML = '<p class="loading">⏳ Đang phân tích... (có thể mất 3-5 giây)</p>';
+
+  try {
+    const data = await analyze(url);
+
+    let html = `<h2>Kết quả: <span>${data.url}</span></h2>`;
+
+    if (data.technologies.length) {
+      html += `<h3>Công nghệ phát hiện được:</h3><ul>`;
+      data.technologies.forEach(([name, cat]) => {
+        html += `<li><strong>${name}</strong> <em>(${cat})</em></li>`;
+      });
+      html += `</ul>`;
+    } else {
+      html += `<p>Không phát hiện dấu hiệu công nghệ nào rõ ràng.</p>`;
+    }
+
+    if (data.notes.length) {
+      html += `<h3>Ghi chú:</h3><ul>`;
+      data.notes.forEach(n => html += `<li>${n}</li>`);
+      html += `</ul>`;
+    }
+    box.innerHTML = html;
+  } catch (err) {
+    box.innerHTML = `<p class="error">❌ Lỗi: ${err.message}</p>`;
+  }
+});
+</script>
+<script src="support.js"></script>
+</body>
+</html>

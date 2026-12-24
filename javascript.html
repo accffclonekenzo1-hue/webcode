@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học JavaScript — KENZO CODE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<>
+  <header class="navbar">
+    <a href="index.html" class="logo">🚀 KENZO <span>CODE</span></a>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="python.html">Python</a>
+      <a href="html.html">HTML</a>
+      <a href="css.html">CSS</a>
+      <a href="javascript.html">JavaScript</a>
+      <a href="java.html">Java</a>
+      <a href="analyzer.html" class="btn-highlight">🔍 Phân tích URL</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>⚡ Học JavaScript từ con số 0</h1>
+
+    <section class="lesson">
+      <h2>Bài 1: JavaScript là gì?</h2>
+      <p>JavaScript (JS) là ngôn ngữ lập trình <strong>chạy trong trình duyệt</strong>, giúp website có tương tác (bấm nút, hiện popup, đổi màu...). Hiện nay JS còn chạy được trên server (Node.js).</p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 2: Cách nhúng JS vào HTML</h2>
+      <pre><code>&lt;!-- Cách 1: viết trong &lt;script&gt; --&gt;
+&lt;script&gt;
+  console.log("Xin chào!");
+&lt;/script&gt;
+
+&lt;!-- Cách 2: file riêng --&gt;
+&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
+      <p>💡 <code>console.log()</code> in ra Console (bấm F12 trên trình duyệt để xem).</p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 3: Biến</h2>
+      <pre><code>let ten = "Kenzo";       // đổi được giá trị
+const TUOI = 20;         // không đổi được
+var diem = 8.5;          // cách cũ, hạn chế dùng</code></pre>
+      <p>💡 Dùng <code>let</code> và <code>const</code> thay vì <code>var</code>.</p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 4: Kiểu dữ liệu</h2>
+      <pre><code>let chuoi = "Xin chào";   // string
+let so = 20;              // number
+let dung = true;          // boolean
+let mang = [1, 2, 3];     // array (mảng)
+let doi_tuong = {ten: "Kenzo", tuoi: 20}; // object</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 5: Hàm (function)</h2>
+      <pre><code>// Cách truyền thống
+function chao(ten) {
+  return "Xin chào " + ten;
+}
+
+// Cách mới — arrow function
+const chao2 = (ten) => "Xin chào " + ten;
+
+console.log(chao("Kenzo"));</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 6: Điều kiện (if/else)</h2>
+      <pre><code>let diem = 8;
+
+if (diem >= 9) {
+  console.log("Xuất sắc");
+} else if (diem >= 5) {
+  console.log("Đậu");
+} else {
+  console.log("Trượt");
+}</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 7: Vòng lặp</h2>
+      <pre><code>// Lặp từ 0 đến 4
+for (let i = 0; i &lt; 5; i++) {
+  console.log("Lần", i);
+}
+
+// Lặp qua mảng
+let trai_cay = ["táo", "cam", "chuối"];
+trai_cay.forEach((ten) => console.log(ten));</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 8: Bắt sự kiện (click, nhập)</h2>
+      <pre><code>&lt;button id="nut"&gt;Bấm tôi&lt;/button&gt;
+&lt;p id="ket-qua"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("nut").onclick = () => {
+    document.getElementById("ket-qua").textContent = "Bạn đã bấm!";
+  };
+&lt;/script&gt;</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 9: Thay đổi nội dung trang</h2>
+      <pre><code>&lt;p id="noi-dung"&gt;Chữ cũ&lt;/p&gt;
+
+&lt;script&gt;
+  // Đổi chữ
+  document.getElementById("noi-dung").textContent = "Chữ mới";
+
+  // Đổi màu
+  document.getElementById("noi-dung").style.color = "red";
+&lt;/script&gt;</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 10: Lấy giá trị từ ô nhập</h2>
+      <pre><code>&lt;input type="text" id="ten" placeholder="Nhập tên"&gt;
+&lt;button onclick="hien()"&gt;Hiện&lt;/button&gt;
+&lt;p id="kq"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  function hien() {
+    let ten = document.getElementById("ten").value;
+    document.getElementById("kq").textContent = "Xin chào " + ten;
+  }
+&lt;/script&gt;</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 11: setTimeout — chạy sau vài giây</h2>
+      <pre><code>setTimeout(() => {
+  alert("3 giây đã trôi qua!");
+}, 3000); // 3000ms = 3 giây</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 12: Ví dụ hoàn chỉnh — Máy tính mini</h2>
+      <pre><code>&lt;input type="number" id="a" placeholder="Số 1"&gt;
+&lt;input type="number" id="b" placeholder="Số 2"&gt;
+&lt;button onclick="tinh()"&gt;Tính tổng&lt;/button&gt;
+&lt;p id="kq"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+function tinh() {
+  let a = Number(document.getElementById("a").value);
+  let b = Number(document.getElementById("b").value);
+  document.getElementById("kq").textContent = "Tổng: " + (a + b);
+}
+&lt;/script&gt;</code></pre>
+    </section>
+  </main>
+
+  <footer>© 2025 KENZO CODE</footer>
+<script src="support.js"></script>
+</body>
+</html>

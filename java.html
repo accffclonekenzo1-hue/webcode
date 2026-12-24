@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học Java — KENZO CODE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<>
+  <header class="navbar">
+    <a href="index.html" class="logo">🚀 KENZO <span>CODE</span></a>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="python.html">Python</a>
+      <a href="html.html">HTML</a>
+      <a href="css.html">CSS</a>
+      <a href="javascript.html">JavaScript</a>
+      <a href="java.html">Java</a>
+      <a href="analyzer.html" class="btn-highlight">🔍 Phân tích URL</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>☕ Học Java từ con số 0</h1>
+
+    <section class="lesson">
+      <h2>Bài 1: Java là gì?</h2>
+      <p>Java là ngôn ngữ lập trình mạnh mẽ, dùng nhiều trong <strong>ứng dụng Android</strong>, hệ thống lớn, ngân hàng, game. Câu lệnh <strong>chặt chẽ</strong> hơn Python/JS — phải khai báo kiểu dữ liệu rõ ràng.</p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 2: Chương trình đầu tiên</h2>
+      <p>File phải đặt tên <code>Main.java</code>:</p>
+      <pre><code>public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}</code></pre>
+      <p>💡 <code>System.out.println()</code> là lệnh in ra màn hình.</p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 3: Biến & kiểu dữ liệu</h2>
+      <pre><code>String ten = "Kenzo";
+int tuoi = 20;
+double diem = 8.5;
+boolean dangHoc = true;
+char ky_tu = 'A';</code></pre>
+      <p>⚠️ Java phải ghi rõ kiểu dữ liệu (<code>String</code>, <code>int</code>...) trước tên biến.</p>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 4: In ra màn hình</h2>
+      <pre><code>System.out.println("Xin chào");      // in rồi xuống dòng
+System.out.print("Không xuống dòng");
+System.out.println("Tuổi: " + 20);   // nối chuỗi bằng dấu +</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 5: Điều kiện (if/else)</h2>
+      <pre><code>int diem = 8;
+
+if (diem >= 9) {
+    System.out.println("Xuất sắc");
+} else if (diem >= 5) {
+    System.out.println("Đậu");
+} else {
+    System.out.println("Trượt");
+}</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 6: Vòng lặp for</h2>
+      <pre><code>for (int i = 0; i &lt; 5; i++) {
+    System.out.println("Lần " + i);
+}</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 7: Vòng lặp while</h2>
+      <pre><code>int dem = 0;
+while (dem &lt; 3) {
+    System.out.println("Đếm: " + dem);
+    dem++;
+}</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 8: Phương thức (method)</h2>
+      <p>Tương tự hàm trong Python/JS:</p>
+      <pre><code>public static void chao(String ten) {
+    System.out.println("Xin chào " + ten);
+}
+
+// Gọi trong main:
+chao("Kenzo");</code></pre>
+      <p><strong>Phương thức có trả về:</strong></p>
+      <pre><code>public static int cong(int a, int b) {
+    return a + b;
+}
+
+// Gọi:
+int kq = cong(5, 3);  // kq = 8</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 9: Mảng (array)</h2>
+      <pre><code>String[] trai_cay = {"táo", "cam", "chuối"};
+
+System.out.println(trai_cay[0]);    // táo
+System.out.println(trai_cay.length); // 3
+
+// Duyệt mảng
+for (int i = 0; i &lt; trai_cay.length; i++) {
+    System.out.println(trai_cay[i]);
+}</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 10: Nhập dữ liệu từ bàn phím</h2>
+      <pre><code>import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Bạn tên gì? ");
+        String ten = sc.nextLine();
+
+        System.out.println("Xin chào " + ten);
+        sc.close();
+    }
+}</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 11: Lớp (class) & đối tượng (object)</h2>
+      <pre><code>public class Nguoi {
+    String ten;
+    int tuoi;
+
+    public Nguoi(String ten, int tuoi) {
+        this.ten = ten;
+        this.tuoi = tuoi;
+    }
+
+    public void chao() {
+        System.out.println("Tôi là " + ten + ", " + tuoi + " tuổi");
+    }
+}
+
+// Dùng trong main:
+Nguoi k = new Nguoi("Kenzo", 20);
+k.chao();  // Tôi là Kenzo, 20 tuổi</code></pre>
+    </section>
+
+    <section class="lesson">
+      <h2>Bài 12: Ví dụ hoàn chỉnh — Máy tính mini</h2>
+      <pre><code>import java.util.Scanner;
+
+public class Main {
+    public static int cong(int a, int b) {
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Số 1: ");
+        int a = sc.nextInt();
+
+        System.out.print("Số 2: ");
+        int b = sc.nextInt();
+
+        System.out.println("Tổng: " + cong(a, b));
+        sc.close();
+    }
+}</code></pre>
+    </section>
+  </main>
+
+  <footer>© 2025 KENZO CODE</footer>
+<script src="support.js"></script>
+</body>
+</html>
