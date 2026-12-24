@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm tra lỗi file — KENZO CODE</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .checker-wrap { max-width: 860px; margin: 0 auto; }
+    .checker-head { text-align: center; margin-bottom: 20px; }
+    .checker-head h1 { margin-bottom: 8px; }
+    .checker-head p { color: #94a3b8; font-size: .96rem; }
+
+    .upload-zone {
+      border: 2px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 18px;
+      padding: 26px 16px;
+      text-align: center;
+      background: rgba(30, 41, 59, 0.45);
+      transition: border-color .25s, background .25s, transform .2s;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+      transform: translateY(-2px);
+    }
+    .upload-zone .up-icon { font-size: 2.4rem; margin-bottom: 8px; }
+    .upload-zone .up-title { font-weight: 700; color: #e2e8f0; margin-bottom: 4px; }
+    .upload-zone .up-sub { font-size: .86rem; color: #94a3b8; }
+    .upload-zone input[type="file"] { display: none; }
+
+    .file-chosen {
+      display: none;
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: .9rem;
+      font-weight: 600;
+      word-break: break-all;
+    }
+    .file-chosen.show { display: block; }
+
+    .paste-box { margin-top: 10px; }
+    .paste-box label {
+      display: block;
+      font-size: .88rem;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+    .paste-box textarea {
+      width: 100%;
+      min-height: 150px;
+      resize: vertical;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: #0b1222;
+      color: #e2e8f0;
+      font-family: 'Consolas', monospace;
+      font-size: .9rem;
+      line-height: 1.5;
+    }
+    .paste-box textarea:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56,189,248,0.2);
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      margin: 16px 0 20px;
+      flex-wrap: wrap;
+    }
+    .btn-primary, .btn-ghost {
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: .96rem;
+      cursor: pointer;
+      border: none;
+      transition: transform .2s, box-shadow .2s, opacity .2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #06101f;
+      flex: 1;
+      box-shadow: 0 6px 20px rgba(56,189,248,0.3);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(56,189,248,0.45); }
+    .btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+    }
+    .btn-ghost:hover { border-color: #f87171; color: #f87171; }
+
+    .summary-card {
+      display: none;
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      animation: fadeUp .3s ease both;
+    }
+    .summary-card.show { display: block; }
+    .summary-card.ok { border-color: rgba(34, 197, 94, 0.5); }
+    .summary-card.bad { border-color: rgba(248, 113, 113, 0.5); }
+
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .file-name-display {
+      font-weight: 700;
+      color: #e2e8f0;
+      word-break: break-all;
+      font-size: .98rem;
+    }
+    .lang-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+    }
+    .stats-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: .88rem;
+      color: #94a3b8;
+    }
+    .stat-pill {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid #334155;
+    }
+    .stat-pill.err { color: #fca5a5; border-color: rgba(248,113,113,.4); }
+    .stat-pill.warn { color: #fde68a; border-color: rgba(250,204,21,.4); }
+    .stat-pill.info { color: #7dd3fc; border-color: rgba(56,189,248,.4); }
+
+    .ok-banner {
+      text-align: center;
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: none;
+      animation: fadeUp .3s ease both;
+    }
+    .ok-banner.show { display: block; }
+
+    .issue-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .issue-card {
+      background: rgba(30, 41, 59, 0.7);
+      border-radius: 14px;
+      padding: 14px 15px;
+      border-left: 4px solid #38bdf8;
+      border-top: 1px solid #334155;
+      border-right: 1px solid #334155;
+      border-bottom: 1px solid #334155;
+      animation: fadeUp .25s ease both;
+    }
+    .issue-card.error { border-left-color: #f87171; }
+    .issue-card.warning { border-left-color: #facc15; }
+    .issue-card.info { border-left-color: #38bdf8; }
+
+    .issue-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .issue-title {
+      font-weight: 700;
+      font-size: .96rem;
+      color: #f1f5f9;
+    }
+    .issue-badge {
+      font-size: .74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .issue-badge.error { background: rgba(248,113,113,.2); color: #fca5a5; }
+    .issue-badge.warning { background: rgba(250,204,21,.2); color: #fde68a; }
+    .issue-badge.info { background: rgba(56,189,248,.2); color: #7dd3fc; }
+
+    .issue-line {
+      font-size: .82rem;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+    .issue-line strong { color: #f472b6; }
+    .issue-desc {
+      font-size: .9rem;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+      line-height: 1.55;
+    }
+    .issue-fix {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: .88rem;
+      color: #a7f3d0;
+      line-height: 1.55;
+    }
+    .issue-fix strong { color: #34d399; }
+    .issue-fix code {
+      color: #7dd3fc;
+      background: rgba(56,189,248,.08);
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 640px) {
+      .action-row { flex-direction: column; }
+      .btn-primary, .btn-ghost { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">🚀 KENZO <span>CODE</span></a>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+      <a href="python.html">Python</a>
+      <a href="html.html">HTML</a>
+      <a href="css.html">CSS</a>
+      <a href="javascript.html">JavaScript</a>
+      <a href="java.html">Java</a>
+      <a href="analyzer.html" class="btn-highlight">🔍 Phân tích URL</a>
+      <a href="checker.html">🩺 Xem lỗi</a>
+    </nav>
+  </header>
+
+  <main class="container checker-wrap">
+    <div class="checker-head">
+      <h1>🩺 Kiểm tra lỗi file code</h1>
+      <p>Chọn hoặc dán file HTML, CSS, JavaScript, Python, Java, JSON — hệ thống sẽ nhận diện ngôn ngữ, đếm lỗi và chỉ cách sửa.</p>
+    </div>
+
+    <div class="upload-zone" id="dropZone">
+      <div class="up-icon">📂</div>
+      <div class="up-title">Nhấn để chọn file (hoặc kéo file vào đây)</div>
+      <div class="up-sub">Hỗ trợ: .html, .css, .js, .py, .java, .json, .txt, .xml, .svg</div>
+      <input type="file" id="fileInput"
+             accept=".html,.htm,.css,.js,.mjs,.py,.java,.json,.txt,.xml,.svg">
+      <div class="file-chosen" id="fileChosen"></div>
+    </div>
+
+    <div class="paste-box">
+      <label for="pasteInput">Hoặc dán code vào đây (nếu muốn kiểm tra nhanh):</label>
+      <textarea id="pasteInput" placeholder="Dán code của bạn vào đây...&#10;Ví dụ: <h1>Xin chào</h1> hoặc print('hello')"></textarea>
+    </div>
+
+    <div class="action-row">
+      <button class="btn-primary" id="checkBtn">🔍 Kiểm tra lỗi ngay</button>
+      <button class="btn-ghost" id="clearBtn">🧹 Xóa kết quả</button>
+    </div>
+
+    <div class="summary-card" id="summaryCard"></div>
+    <div class="ok-banner" id="okBanner">🎉 Tuyệt vời! Không phát hiện lỗi nào trong file này.</div>
+    <div class="issue-list" id="issueList"></div>
+  </main>
+
+  <footer>© 2025 KENZO CODE — Học lập trình dễ hiểu, từng bước một.</footer>
+
+  <script src="support.js"></script>
+  <script src="checker.js"></script>
+</body>
+</html>
