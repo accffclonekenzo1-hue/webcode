@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản trị — KENZO CODE</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .adm-wrap{max-width:760px;margin:0 auto}
+    .adm-card{background:rgba(30,41,59,.7);border:1px solid #334155;border-radius:16px;padding:16px;margin-bottom:14px}
+    .adm-card h2{color:#38bdf8;font-size:1.05rem;margin:0 0 10px}
+    .adm-stat{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .adm-pill{padding:8px 12px;border-radius:10px;background:rgba(15,23,42,.7);border:1px solid #334155;font-size:.88rem;color:#cbd5e1}
+    .adm-pill b{color:#38bdf8}
+    .adm-user{border:1px solid #334155;border-radius:12px;padding:12px;margin-bottom:10px;background:rgba(15,23,42,.55)}
+    .adm-user-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .adm-email{color:#7dd3fc;font-weight:700;word-break:break-all;font-size:.94rem}
+    .adm-date{font-size:.76rem;color:#94a3b8}
+    .adm-btn{padding:7px 12px;border-radius:8px;border:1px solid #38bdf8;background:transparent;color:#38bdf8;font-weight:600;font-size:.82rem;cursor:pointer}
+    .adm-btn.danger{border-color:#f87171;color:#f87171}
+    .adm-notes{margin-top:10px;border-top:1px dashed #334155;padding-top:10px}
+    .adm-note{background:#0b1222;border:1px solid #1e293b;border-radius:10px;padding:10px;margin-bottom:8px}
+    .adm-note-text{white-space:pre-wrap;color:#cbd5e1;font-size:.88rem;line-height:1.5;margin-bottom:8px}
+    .adm-note-time{font-size:.74rem;color:#94a3b8;margin-bottom:6px}
+    .adm-empty{color:#64748b;font-style:italic;text-align:center;padding:14px;font-size:.86rem}
+    .adm-err{color:#fca5a5;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.35);padding:12px;border-radius:12px;font-size:.88rem}
+    .hide{display:none!important}
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="logo">🚀 KENZO <span>CODE</span></a>
+    <nav>
+      <a href="index.html">Trang chủ</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="adm-wrap">
+      <div id="admGate" class="adm-card" style="text-align:center;color:#94a3b8;">⏳ Đang kiểm tra quyền...</div>
+
+      <div id="admPanel" class="hide">
+        <h1 style="margin-bottom:12px;">🛡️ Bảng điều khiển quản trị</h1>
+
+        <div class="adm-card">
+          <div class="adm-stat">
+            <div class="adm-pill">Tổng người dùng: <b id="admTotalUsers">...</b></div>
+          </div>
+          <button id="admLogout" class="adm-btn danger" type="button">Đăng xuất</button>
+          <a href="index.html" class="adm-btn" style="text-decoration:none;margin-left:6px;">← Về trang chủ</a>
+        </div>
+
+        <div class="adm-card">
+          <h2>👥 Danh sách người dùng</h2>
+          <div id="admUsersList"><div class="adm-empty">Đang tải...</div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2025 KENZO CODE — Học lập trình dễ hiểu, từng bước một.</footer>
+
+  <script src="support.js?v=5"></script>
+  <script src="firebase-config.js?v=1"></script>
+  <script src="auth-loader.js?v=7"></script>
+
+  <script>
+  (function () {
+    const ADMIN_EMAIL = "dtn26@kenzo.admin";
+    const $ = (id) => document.getElementById(id);
+    let dbRef = null;
+    let initialized = false;
+
+    function waitAuth() {
+      return new Promise((resolve, reject) => {
+        if (window.kcAuth) return resolve(window.kcAuth);
+        window.addEventListener("kc-auth-ready", () => resolve(window.kcAuth), { once: true });
+        window.addEventListener("kc-auth-error", (e) => reject(new Error((e.detail && e.detail.message) || "Lỗi auth")), { once: true });
+      });
+    }
+
+    function showGate(html) {
+      $("admGate").style.display = "block";
+      $("admGate").innerHTML = html;
+      $("admPanel").classList.add("hide");
+    }
+
+    function showPanel() {
+      $("admGate").style.display = "none";
+      $("admPanel").classList.remove("hide");
+    }
+
+    async function loadUsers() {
+      const list = $("admUsersList");
+      list.innerHTML = '<div class="adm-empty">Đang tải...</div>';
+      try {
+        const snap = await dbRef.collection("users").get();
+        $("admTotalUsers").textContent = snap.size;
+        if (snap.empty) {
+          list.innerHTML = '<div class="adm-empty">Chưa có người dùng nào.</div>';
+          return;
+        }
+        const users = [];
+        snap.forEach(doc => users.push({ id: doc.id, data: doc.data() || {} }));
+
+        users.sort((a, b) => {
+          const ta = a.data.createdAt && a.data.createdAt.toMillis ? a.data.createdAt.toMillis() : 0;
+          const tb = b.data.createdAt && b.data.createdAt.toMillis ? b.data.createdAt.toMillis() : 0;
+          return tb - ta;
+        });
+
+        list.innerHTML = "";
+        users.forEach(u => {
+          const d = u.data;
+          const created = d.createdAt && d.createdAt.toDate
+            ? d.createdAt.toDate().toLocaleString("vi-VN")
+            : "Không rõ";
+          const div = document.createElement("div");
+          div.className = "adm-user";
+          div.innerHTML =
+            '<div class="adm-user-head">' +
+              '<div>' +
+                '<div class="adm-email"></div>' +
+                '<div class="adm-date">Tham gia: ' + created + '</div>' +
+              '</div>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                '<button class="adm-btn adm-view-notes" type="button">📝 Xem ghi chú</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="adm-notes hide"></div>';
+          div.querySelector(".adm-email").textContent = d.email || u.id;
+
+          const viewBtn = div.querySelector(".adm-view-notes");
+          const notesBox = div.querySelector(".adm-notes");
+          viewBtn.addEventListener("click", async () => {
+            if (!notesBox.classList.contains("hide")) {
+              notesBox.classList.add("hide");
+              viewBtn.textContent = "📝 Xem ghi chú";
+              return;
+            }
+            notesBox.classList.remove("hide");
+            viewBtn.textContent = "🔼 Ẩn ghi chú";
+            notesBox.innerHTML = '<div class="adm-empty">Đang tải ghi chú...</div>';
+            try {
+              const ns = await dbRef.collection("users").doc(u.id).collection("notes").get();
+              if (ns.empty) {
+                notesBox.innerHTML = '<div class="adm-empty">Người này chưa có ghi chú.</div>';
+                return;
+              }
+              const arr = [];
+              ns.forEach(nd => arr.push({ id: nd.id, data: nd.data() || {} }));
+              arr.sort((a, b) => {
+                const ta = a.data.createdAt && a.data.createdAt.toMillis ? a.data.createdAt.toMillis() : 0;
+                const tb = b.data.createdAt && b.data.createdAt.toMillis ? b.data.createdAt.toMillis() : 0;
+                return tb - ta;
+              });
+              notesBox.innerHTML = "";
+              arr.forEach(n => {
+                const when = n.data.createdAt && n.data.createdAt.toDate
+                  ? n.data.createdAt.toDate().toLocaleString("vi-VN")
+                  : "Không rõ";
+                const ndiv = document.createElement("div");
+                ndiv.className = "adm-note";
+                ndiv.innerHTML =
+                  '<div class="adm-note-time">🕒 ' + when + '</div>' +
+                  '<div class="adm-note-text"></div>' +
+                  '<button class="adm-btn danger" type="button">🗑️ Xóa ghi chú</button>';
+                ndiv.querySelector(".adm-note-text").textContent = n.data.content || "";
+                ndiv.querySelector("button").addEventListener("click", async () => {
+                  if (!confirm("Xóa ghi chú này?")) return;
+                  try {
+                    await dbRef.collection("users").doc(u.id).collection("notes").doc(n.id).delete();
+                    ndiv.remove();
+                  } catch (e) {
+                    alert("Lỗi xóa: " + e.message);
+                  }
+                });
+                notesBox.appendChild(ndiv);
+              });
+            } catch (e) {
+              notesBox.innerHTML = '<div class="adm-err">Lỗi tải ghi chú: ' + e.message + '</div>';
+            }
+          });
+
+          list.appendChild(div);
+        });
+      } catch (e) {
+        list.innerHTML = '<div class="adm-err">Lỗi tải danh sách: ' + e.message + '<br>Hãy chắc chắn đã cập nhật Firestore Rules mới cho phép admin đọc toàn bộ dữ liệu.</div>';
+      }
+    }
+
+    (async function init() {
+      try {
+        const api = await waitAuth();
+        dbRef = api.db;
+        api.onChange(function (user) {
+          if (!user) {
+            showGate('Bạn chưa đăng nhập admin. <a href="account.html" style="color:#38bdf8;">Đăng nhập thường</a>');
+            return;
+          }
+          if (user.email !== ADMIN_EMAIL) {
+            showGate('Trang này chỉ dành cho quản trị viên. <a href="index.html" style="color:#38bdf8;">Về trang chủ</a>');
+            return;
+          }
+          showPanel();
+          if (!initialized) {
+            initialized = true;
+            loadUsers();
+          }
+        });
+        $("admLogout").addEventListener("click", async () => {
+          try { await api.signOut(); } catch (e) {}
+        });
+      } catch (err) {
+        showGate('❌ ' + err.message);
+      }
+    })();
+  })();
+  </script>
+</body>
+</html>
